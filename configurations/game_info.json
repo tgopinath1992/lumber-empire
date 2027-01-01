@@ -1,0 +1,20 @@
+{
+ "id": "lumber-empire",
+ "title": "Lumber Empire",
+ "slug": "lumber-empire",
+ "order": 5,
+ "tagline": "Run a forest that is still there tomorrow.",
+ "category": "Progression Universe",
+ "tags": [
+  "Tycoon",
+  "Simulation"
+ ],
+ "version": "0.0.0",
+ "status": "planned",
+ "android_package": "com.baniantree.lumberempire",
+ "platforms": [],
+ "languages": [
+  "en"
+ ],
+ "accessibility": []
+}
