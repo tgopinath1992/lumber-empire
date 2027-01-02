@@ -1,4 +1,4 @@
-# Status: 0.3.0, small playable version
+# Status: 0.3.1, small playable version
 
 ## New in 0.2.0
 A careful forester can plant, fell, build and move for you, with 1×, 2× and 4× speed. New: wind that runs through the trees, birds, flying chips, endless goals and a surprise to catch.

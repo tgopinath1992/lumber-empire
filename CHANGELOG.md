@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.1 - 2027-01-02
+The forest team are now people, each one different. Simpler trees and a calmer forest make the work easy to see.
+
 ## 0.3.0 - 2027-01-02
 The forest is now real 3D. Turn it with your finger, watch trees fall and grow, and see the sawmill, the truck and the animals at work.
 

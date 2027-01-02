@@ -113,14 +113,14 @@ func _build() -> void:
 	for k in game.place + 1:
 		still(WORKS[k][0], Vector3(WORKS[k][1], 0, z - 1.75 - (0.5 if k > 2 else 0.0)), [0.3, 0.0, -0.1, 0.15, -0.3][k], 1.15)
 	still("belt", Vector3(0.3, 0, z - 0.72), 0.0, 1.0)
-	for i in 22:
-		var a := i * TAU / 22.0
+	for i in 11:
+		var a := i * TAU / 11.0
 		var far := 15.0 + (i * 7 % 5) * 1.6
 		still("hill", Vector3(sin(a) * far * 1.5, -0.6, cos(a) * far * 1.5), a, 4.5 + i % 3)
 	for i in 8:
 		var a := i * TAU / 8.0 + 0.3
 		still("mount", Vector3(sin(a) * 46.0, -3.0, cos(a) * 46.0), a * 3.0, 8.0 + i * 3 % 5)
-	for i in 90:
+	for i in range(0, 90, 3):
 		var a := i * 2.399
 		var far := 6.5 + 0.17 * i
 		var p := Vector3(sin(a) * far * 1.15, 0, cos(a) * far + 0.8)
@@ -128,9 +128,9 @@ func _build() -> void:
 			continue
 		if absf(p.z - z) < 1.1 or (p.z < z and p.z > z - 4.0 and absf(p.x) < 8.0) or (game.parks > 1 and absf(p.x - w * 0.5 - 2.6) < 1.5):
 			continue
-		var what: String = ["pine", "grown", "bush", "pine", "flower", "rock", "pine", "berries", "grass", "flower2"][i % 10]
+		var what: String = ["pine", "pine", "bush"][(i / 3) % 3]
 		still(what, p, a * 2.0, {"pine": 1.5 + 0.1 * (i % 7), "grown": 1.0, "rock": 0.9}.get(what, 1.0))
-	for i in 26:
+	for i in 8:
 		var p := Vector3(sin(i * 1.9) * (w * 0.5 + 0.4), 0, _front() - 0.6 + fmod(i * 1.37, d + 0.4))
 		still(["grass", "flower", "grass", "flower2"][i % 4], p, i, 0.55)
 	if game.parks > 1:
@@ -150,7 +150,7 @@ func _process(delta: float) -> void:
 
 func _ready_team() -> void:
 	# At least one of each, who help the player. More are hired.
-	var want := [["rabbit", "goat", "rabbit", "goat", "rabbit"].slice(0, clampi(game.upgrades.level("planter"), 1, 5)), ["bear", "otter", "fox", "bear", "otter"].slice(0, clampi(game.upgrades.level("forester"), 1, 5))]
+	var want := [["planter1", "planter2", "planter1", "planter2", "planter1"].slice(0, clampi(game.upgrades.level("planter"), 1, 5)), ["feller1", "feller2", "sawyer", "feller1", "feller2"].slice(0, clampi(game.upgrades.level("forester"), 1, 5))]
 	var n: int = want[0].size() + want[1].size()
 	if _team.size() != n:
 		_team.clear()
@@ -238,7 +238,7 @@ func _works(real: float, calm: float) -> void:
 		if c > 0.42 + i * 0.04:
 			put("g_" + made[i % made.size()], Vector3(x - 0.75 + (i % 2) * 0.5, 0.5, z - 0.2 + (i / 2) * 0.4), i, 0.85)
 	if game.place > 0:
-		put("dog", Vector3(2.2, 0, z - 1.0), 0.2, 0.85, Color(_clock * 6.0, 0.6 * calm, 0, 0))
+		put("loader", Vector3(2.2, 0, z - 1.0), 0.2, 0.85, Color(_clock * 6.0, 0.6 * calm, 0, 0))
 	for i in 3 if game.place > 2 else 0:
 		var q := fmod(_clock * 0.25 + i / 3.0, 1.0)
 		put("cloud", Vector3(-6.4 + q * 0.5, 2.9 + q * 2.0, z - 2.8), i, 0.25 + 0.4 * q * (1.0 - q) * 4.0, Color(0, 0, 0.1, 0))

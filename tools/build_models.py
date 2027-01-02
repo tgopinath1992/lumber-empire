@@ -7,16 +7,16 @@ bit(); cloud(); slab(); disc(); star(); pine(); bush(flower='#ff9ab8'); bush('be
 
 # ---- the life of a tree ----
 def crown(m, balls, leaf, s=1.0, y0=0.0):
-    for i, (x, y, z, r) in enumerate(balls): m.ball((r * s, r * .86 * s, r * s), (x * s, y * s + y0, z * s), leaf, n=3, lumps=.17, seed=i + 3, joint=sway(.7, .4))
+    for i, (x, y, z, r) in enumerate(balls): m.ball((r * s, r * .86 * s, r * s), (x * s, y * s + y0, z * s), leaf, n=3, lumps=.04, seed=i + 3, joint=sway(.7, .4))
 m = Model('sapling'); m.ball((.22, .07, .22), (0, .01, 0), '#8a5a36', lumps=.2); m.tube([(0, 0, 0), (.01, .18, 0), (0, .36, 0)], [.028, .022, .014], '#6fae44', joint=sway(2))
 for a, y, l in ((.4, .2, .15), (3.5, .26, .15), (1.9, .34, .13), (5.1, .36, .12)): m.ball((l, .025, l * .55), (math.cos(a) * l, y + .05, math.sin(a) * l), ('#7cc24a', '#a8e062'), r=(0, -math.degrees(a), 24), joint=sway(2))
-m = Model('young'); m.tube([(0, 0, 0), (.02, .4, 0), (0, .75, 0)], [.085, .06, .045], BARK); crown(m, ((0, 1.0, 0, .36), (.22, .84, .08, .24), (-.22, .86, .06, .25), (0, .82, .22, .22), (.02, .84, -.22, .23)), ('#4f963c', '#a2d058'))
+m = Model('young'); m.tube([(0, 0, 0), (.02, .4, 0), (0, .75, 0)], [.085, .06, .045], BARK); crown(m, ((0, 1.0, 0, .44),), ('#4f963c', '#a2d058'))
 m = Model('grown'); m.tube([(0, 0, 0), (.05, .5, 0), (-.03, 1.05, .02), (0, 1.5, 0)], [.2, .13, .11, .08], BARK); [m.tube([(0, .03, 0), (math.cos(a) * .22, .04, math.sin(a) * .22), (math.cos(a) * .36, -.02, math.sin(a) * .36)], [.09, .06, .02], BARK, n=6) for a in (.3, 1.6, 2.9, 4.1, 5.3)]
 m.tube([(0, .95, 0), (.3, 1.25, .05)], [.06, .04], BARK); m.tube([(0, 1.05, 0), (-.32, 1.35, .05)], [.06, .04], BARK)
-crown(m, ((0, 2.0, 0, .58), (.45, 1.68, .1, .42), (-.45, 1.72, .12, .44), (.05, 1.62, .46, .42), (-.05, 1.66, -.46, .44), (.3, 1.95, -.25, .38), (-.28, 2.02, .24, .38)), ('#2f7a30', '#78b84a'))
+crown(m, ((0, 1.95, 0, .68), (.42, 1.66, .12, .44), (-.42, 1.7, .05, .46)), ('#2f7a30', '#78b84a'))
 m = Model('old'); m.tube([(0, 0, 0), (.06, .6, 0), (-.04, 1.3, .03), (.02, 1.9, 0)], [.36, .24, .2, .13], '#6b452b'); [m.tube([(0, .1, 0), (math.cos(a) * .36, .08, math.sin(a) * .36), (math.cos(a) * .64, -.03, math.sin(a) * .64)], [.15, .09, .02], '#6b452b', n=6) for a in (.1, 1.2, 2.3, 3.3, 4.4, 5.4)]
 for a, y in ((.2, 1.2), (2.3, 1.35), (4.3, 1.25)): m.tube([(0, y, 0), (math.cos(a) * .4, y + .25, math.sin(a) * .4), (math.cos(a) * .75, y + .55, math.sin(a) * .75)], [.11, .08, .05], '#6b452b')
-crown(m, ((0, 2.75, 0, .68), (.68, 2.15, .15, .55), (-.66, 2.2, .2, .57), (.12, 2.1, .7, .54), (-.1, 2.15, -.7, .56), (.5, 2.55, -.4, .48), (-.48, 2.6, .36, .48), (.45, 2.5, .48, .42), (-.5, 2.5, -.45, .44)), ('#1f5c33', '#5aa04a'))
+crown(m, ((0, 2.6, 0, .85), (.66, 2.2, .15, .58), (-.64, 2.25, .1, .6), (.05, 2.15, .6, .55)), ('#1f5c33', '#5aa04a'))
 m.ball((.11, .15, .05), (.0, .95, .2), '#3a2418'); [m.ball(.05, (.6 * math.cos(i * 2.4), 2.2 + .35 * math.sin(i), .62 * math.sin(i * 2.4)), '#ffd24a', n=1, mat=GLOW) for i in range(7)]
 for i in range(4): a = i * 1.6 + .5; m.cyl(.035, .1, (.4 * math.cos(a), 0, .4 * math.sin(a)), CREAM, n=7); m.ball((.08, .06, .08), (.4 * math.cos(a), .11, .4 * math.sin(a)), '#e8442e', cut=0.0)
 m = Model('stump'); m.cyl(.22, .24, (0, 0, 0), BARK, top=.18, n=14); m.cyl(.165, .03, (0, .23, 0), PALE, n=14, bevel=.01); m.ring(.1, .008, (0, .262, 0), '#b9834e', r=(90, 0, 0), n=14, m=5); m.ring(.05, .008, (0, .262, 0), '#b9834e', r=(90, 0, 0), n=10, m=5); [m.tube([(0, .05, 0), (math.cos(a) * .3, -.02, math.sin(a) * .3)], [.08, .02], BARK, n=6) for a in (.3, 1.9, 3.3, 4.8)]
@@ -28,8 +28,9 @@ m = Model('leaf', ground=False, ao=0); m.ball((.09, .012, .05), (0, 0, 0), '#8fd
 def axe(m): m.cyl(.028, .75, (.42, .3, .3), '#a86a3c', n=8, r=(30, 0, 0), joint=HAND); m.box((.05, .17, .26), (.42, .84, .66), STEEL, bevel=.02, r=(30, 0, 0), mat=METAL, joint=HAND)
 def can(m): m.cyl(.13, .22, (.44, .34, .3), '#3f9fd0', top=.11, n=14, joint=HAND, mat=SHINY); m.tube([(.44, .4, .4), (.44, .52, .56)], [.035, .025], '#3f9fd0', joint=HAND); m.ring(.1, .018, (.44, .58, .28), '#2b7aa8', n=14, m=6, r=(0, 90, 0), joint=HAND)
 def saw(m): m.box((.03, .16, .6), (.42, .42, .42), STEEL, bevel=.01, joint=HAND, mat=METAL); m.box((.06, .2, .12), (.42, .4, .14), '#e8783a', bevel=.03, joint=HAND)
-biped('bear', 'bear', '#d0503c', '#3f5570', hat=helmet('#ffc83a'), hold=axe); biped('otter', 'otter', '#e8a62c', '#4a5a40', hat=helmet('#ffc83a'), hold=axe)
-biped('rabbit', 'rabbit', '#5fae5a', '#5a6a9a', hat=straw, hold=can); biped('fox', 'fox', '#4a86c8', '#4a4f66', hat=cap('#e8a62c'), hold=saw); biped('dog', 'dog', '#8a5ab8', '#3f4560', apron='#e2b47a'); biped('goat', 'goat', '#3f9a86', '#4f4664', scarf='#ffd24a')
+human('feller1', '#c98a5a', '#2a1a14', '#d0503c', '#3f5570', hat='helmet', hold=axe, beard='#2a1a14', wide=1.15); human('feller2', '#8a5432', '#1c1210', '#e8a62c', '#4a5a40', 'tail', hat='helmet', hold=axe)
+human('sawyer', '#f0c8a4', '#a84a20', '#4a86c8', '#4a4f66', hat='cap', hatc='#e8a62c', hold=saw); human('planter1', '#a8683e', '#1c1210', '#5fae5a', '#5a6a9a', 'long', hat='straw', hold=can)
+human('planter2', '#e8b48a', '#dcdcd6', '#3f9a86', '#4f4664', hat='straw', beard='#dcdcd6'); human('loader', '#c98a5a', '#2a1a14', '#8a5ab8', '#3f4560', 'bun', apron='#e2b47a')
 m, hy, hz = quad('deer', '#c98a4b', '#f6e4c8', long=.8, tall=.85, fat=.25, legs=.05, head=.2, neck=.42)
 [m.ball((.16, .05, .08), (.24 * k, hy + .1, hz - .05), '#c98a4b', r=(0, 0, 25 * k)) for k in (-1, 1)]; [m.tube([(.08 * k, hy + .15, hz - .04), (.2 * k, hy + .42, hz - .1), (.3 * k, hy + .55, hz)], [.03, .025, .01], '#8c6a44') for k in (-1, 1)]; [m.tube([(.17 * k, hy + .36, hz - .08), (.1 * k, hy + .55, hz)], [.022, .008], '#8c6a44') for k in (-1, 1)]; m.ball(.07, (0, .98, -.5), '#ffffff', joint=tail(.4, 0, -.45))
 m, hy, hz = quad('elephant', '#9aa6b8', '#b4bfce', long=1.5, tall=1.15, fat=.58, legs=.17, head=.42, neck=.35, muzzle=.1)

@@ -42,7 +42,7 @@
   "googlePlayUrl": null,
   "appStoreUrl": null,
   "sourceUrl": "https://github.com/tgopinath1992/lumber-empire",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "updatedDate": "2027-01-02",
   "playerMode": [
     "single"
@@ -83,7 +83,8 @@
   "privacyUrl": "/privacy",
   "releaseDate": "2027-01-02",
   "releaseNotes": [
-    "The forest is now real 3D. Turn it with your finger, watch trees fall and grow, and see the sawmill, the truck and the animals at work.",
+    "The forest team are now people, each one different. Simpler trees and a calmer forest make the work easy to see.",
+    "The forest is now real 3D. Turn it with your finger, watch trees fall and grow, and see the sawmill, the truck and the team at work.",
     "A careful forester can plant, fell, build and move for you, with 1×, 2× and 4× speed. New: wind that runs through the trees, birds, flying chips, endless goals and a surprise to catch.",
     "First playable version, small on purpose."
   ],
