@@ -62,5 +62,5 @@ def brand(cx, cy, side, wide, splash):
 
 names = ["trees/sapling", "trees/young", "trees/grown", "trees/old", "trees/stump", "goods/logs", "goods/planks", "goods/crate", "goods/chair", "goods/table", "goods/cabin", "goods/tower"]
 for im, n in zip(cells("lumber-sheet.webp", 4, 3, 320, 4, low=True), names): save(im, f"{n}.webp", 90)
-for n in ["glade", "town"]: scene(f"lumber-{n}.webp", f"places/{n}.webp")
+# The painted places stay in documentation/originals: the game shows a 3D scene instead.
 brand(.57, .5, .9, 1, "trees/old.webp")

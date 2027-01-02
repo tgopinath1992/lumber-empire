@@ -18,22 +18,22 @@
   "screenshots": [
     {
       "src": "/games/lumber-empire/screen-desktop.jpg",
-      "alt": "A sunny glade with young and old trees beside a water mill, and the list of goods",
+      "alt": "A green forest in 3D with stumps, seedlings, a sawmill and a truck",
       "kind": "desktop"
     },
     {
       "src": "/games/lumber-empire/screen-desktop-2.jpg",
-      "alt": "A forest of old giants behind a timber tower, with land being protected",
+      "alt": "A dense old forest around the timber yard",
       "kind": "desktop"
     },
     {
       "src": "/games/lumber-empire/screen-phone.jpg",
-      "alt": "A sunny glade with young and old trees beside a water mill, and the list of goods, on a phone",
+      "alt": "A green forest in 3D with stumps, seedlings, a sawmill and a truck, on a phone",
       "kind": "phone"
     },
     {
       "src": "/games/lumber-empire/screen-phone-2.jpg",
-      "alt": "A forest of old giants behind a timber tower, with land being protected, on a phone",
+      "alt": "A dense old forest around the timber yard, on a phone",
       "kind": "phone"
     }
   ],
@@ -42,7 +42,7 @@
   "googlePlayUrl": null,
   "appStoreUrl": null,
   "sourceUrl": "https://github.com/tgopinath1992/lumber-empire",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "updatedDate": "2027-01-02",
   "playerMode": [
     "single"
@@ -62,6 +62,7 @@
     "Desktop"
   ],
   "features": [
+    "Real 3D: drag to turn the view, pinch or scroll to come closer",
     "Real trade-offs: cutting everything makes you slower, not richer",
     "Six things to make, from planks to timber towers",
     "Grow from a hand saw to a timber builder in five steps",
@@ -82,6 +83,7 @@
   "privacyUrl": "/privacy",
   "releaseDate": "2027-01-02",
   "releaseNotes": [
+    "The forest is now real 3D. Turn it with your finger, watch trees fall and grow, and see the sawmill, the truck and the animals at work.",
     "A careful forester can plant, fell, build and move for you, with 1×, 2× and 4× speed. New: wind that runs through the trees, birds, flying chips, endless goals and a surprise to catch.",
     "First playable version, small on purpose."
   ],

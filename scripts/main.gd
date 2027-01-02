@@ -34,9 +34,9 @@ func _new_game() -> void:
 	game = LumberGame.new()
 	_tip_shown = false
 	game.felled.connect(func(i: int, n: float) -> void:
-		view.say(i, "+" + BTNumber.short(n))
+		view.tell(i, "+" + BTNumber.short(n))
 		if game.stats.value("cut") < 20 or randf() < 0.3:
-			fly_coins(view.foot(i) - Vector2(0, view.cell() * 0.4), 3))
+			fly_coins(view.spot(view.top_of(i)), 3))
 	game.achievement.connect(func(id: String) -> void:
 		BT.audio.play("good")
 		toast(BT.t("ach." + id)))
@@ -70,7 +70,7 @@ func _touch(i: int) -> void:
 			_tip_shown = true
 			later(popup.bind(load("res://assets/trees/old.webp"), "", BT.t("tip.title"), BT.t("tip.info")))
 	else:
-		view.say(i, BT.t("hud.young"), Color("fff0b0"))
+		view.tell(i, BT.t("hud.young"), Color("fff0b0"))
 
 func _worth() -> float:
 	return maxf(game.rate(), 1.0)

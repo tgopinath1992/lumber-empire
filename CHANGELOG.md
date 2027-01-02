@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.0 - 2027-01-02
+The forest is now real 3D. Turn it with your finger, watch trees fall and grow, and see the sawmill, the truck and the animals at work.
+
 ## 0.2.0 - 2027-01-02
 A careful forester can plant, fell, build and move for you, with 1×, 2× and 4× speed. New: wind that runs through the trees, birds, flying chips, endless goals and a surprise to catch.
 
