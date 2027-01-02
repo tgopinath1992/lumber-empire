@@ -1,4 +1,7 @@
-# Status: 0.1.0, small playable version
+# Status: 0.2.0, small playable version
+
+## New in 0.2.0
+A careful forester can plant, fell, build and move for you, with 1×, 2× and 4× speed. New: wind that runs through the trees, birds, flying chips, endless goals and a surprise to catch.
 
 ## In the game
 Tap a tall tree to fell it, tap the stump to plant again, and keep some old giants standing: a healthy forest grows faster and makes all your wood worth more. Saw planks, build chairs, cabins and timber towers, grow from a hand saw to a timber builder, and set land aside for good.

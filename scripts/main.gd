@@ -20,6 +20,9 @@ func _ready() -> void:
 	save_name = "lumber_empire"
 	save_version = LumberGame.SAVE_VERSION
 	stage_share = 0.53
+	lively = true
+	gift_icon = "goods/chair.webp"
+	goal_defs = [{"stat": "cut", "step": 4, "growth": 1.35}, {"stat": "planted", "step": 4, "growth": 1.35}, {"stat": "buys", "step": 3, "growth": 1.2}]
 	colors.merge({"paper": Color("e9ecd2"), "card": Color("fbfcf0"), "ink": Color("22301a"), "soft": Color("5a6a45"), "line": Color("cbd4a4"), "accent": Color("a5531b"), "good": Color("2f7a35"), "night": Color("14200f")}, true)
 	for s in ["chop", "plant", "buy", "good", "no"]:
 		BT.audio.register(s, "res://audio/%s.wav" % s)
@@ -31,7 +34,9 @@ func _new_game() -> void:
 	game = LumberGame.new()
 	_tip_shown = false
 	game.felled.connect(func(i: int, n: float) -> void:
-		view.say(i, "+" + BTNumber.short(n)))
+		view.say(i, "+" + BTNumber.short(n))
+		if game.stats.value("cut") < 20 or randf() < 0.3:
+			fly_coins(view.foot(i) - Vector2(0, view.cell() * 0.4), 3))
 	game.achievement.connect(func(id: String) -> void:
 		BT.audio.play("good")
 		toast(BT.t("ach." + id)))
@@ -66,6 +71,31 @@ func _touch(i: int) -> void:
 			later(popup.bind(load("res://assets/trees/old.webp"), "", BT.t("tip.title"), BT.t("tip.info")))
 	else:
 		view.say(i, BT.t("hud.young"), Color("fff0b0"))
+
+func _worth() -> float:
+	return maxf(game.rate(), 1.0)
+
+## Plants first, and fells only while the forest stays healthy.
+func _auto() -> void:
+	# The next town asks for a healthy forest, so the trees may grow until it is good enough.
+	game.keep = maxf(0.5, float(game.cfg.places[game.place + 1].health) / 100.0 + 0.03) if game.can_move() else 0.6
+	var i := view.next_job()
+	if i >= 0 and (game.is_stump(i) or game.health() > game.keep):
+		_touch(i)
+	var bought := auto_buy(game.upgrades, 0.3)
+	if not bought:
+		for d in game.cfg.goods:
+			if game.known(d.id) and not game.goods.is_maxed(d.id) and game.goods.next_cost(d.id) <= game.wallet.get_amount("coins") * 0.35:
+				bought = game.buy_goods(d.id)
+				break
+	if bought:
+		game.stats.add("buys")
+
+func _big() -> Callable:
+	var coins := game.wallet.get_amount("coins")
+	if game.can_move():
+		return _move if game.healthy_enough() and coins >= float(game.cfg.places[game.place + 1].cost) else Callable()
+	return _protect if game.can_protect() and coins >= float(game.cfg.parks[game.parks].cost) else Callable()
 
 func _make_hud() -> void:
 	_money = dark_panel()
@@ -107,9 +137,14 @@ func _layout_hud(inset: float) -> void:
 	_note.size = Vector2(hud.size.x - 40, 40)
 
 func _tick(delta: float) -> void:
+	if not auto:
+		game.keep = 0.45
 	game.tick(delta)
 
 func _update() -> void:
+	air.kind = "leaves" if game.health() > 0.6 else "motes"
+	air.color = Color("b7dc4c") if game.health() > 0.6 else Color("e8c98a")
+	air.rays = 0.5 * game.health()
 	var own := game.wallet.get_amount("coins")
 	_coins.text = BTNumber.short(own)
 	_rate.text = BT.t("hud.rate", {"n": BTNumber.short(game.rate())})

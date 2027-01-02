@@ -13,6 +13,8 @@ var upgrades: BTLevels
 var stats := BTStats.new()
 var achievements: BTAchievements
 var place := 0
+## The foresters stop below this health.
+var keep := 0.45
 var parks := 0
 ## Seconds of growth of each tree, or -1 for a stump.
 var trees: Array = []
@@ -121,7 +123,7 @@ func tick(delta: float) -> void:
 			if plant(i):
 				break
 	_fell_wait += delta
-	if _fell_wait >= staff_delay("forester") and health() > 0.45:
+	if _fell_wait >= staff_delay("forester") and health() > keep:
 		_fell_wait = 0.0
 		for i in trees.size():
 			if not is_stump(i) and age_of(i) == GROWN:

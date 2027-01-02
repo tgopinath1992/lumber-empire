@@ -92,5 +92,14 @@
  "place.saw": "Sawmill",
  "place.workshop": "Workshop",
  "place.furniture": "Furniture maker",
- "place.builder": "Timber builder"
+ "place.builder": "Timber builder",
+ "auto.on": "Auto on",
+ "auto.off": "Auto off",
+ "auto.label": "Autopilot",
+ "speed.label": "Game speed",
+ "goal.take": "Collect",
+ "gift.got": "Lucky catch! +{n}",
+ "goal.buys": "Buy {n} times",
+ "goal.cut": "Fell {n} trees",
+ "goal.planted": "Plant {n} trees"
 }

@@ -17,7 +17,7 @@ var _pop: Array = []
 var _age: Array = []
 var _falls: Array = []
 var _float: Array = []
-var _leaves: Array = []
+var _chips: Array = []
 
 func _ready() -> void:
 	mouse_filter = MOUSE_FILTER_STOP
@@ -26,8 +26,6 @@ func _ready() -> void:
 	_stump = load("res://assets/trees/stump.webp")
 	for n in ["glade", "town"]:
 		_back.append(load("res://assets/places/%s.webp" % n))
-	for i in 16:
-		_leaves.append([randf(), randf(), randf_range(0.02, 0.05), randf() * TAU])
 
 func _process(delta: float) -> void:
 	_time += delta
@@ -44,6 +42,11 @@ func _process(delta: float) -> void:
 	for f in _float + _falls:
 		f.t += delta
 	_float = _float.filter(func(f: Dictionary) -> bool: return f.t < 1.1)
+	for b in _chips:
+		b.t += delta
+		b.v.y += 800.0 * delta
+		b.p += b.v * delta
+	_chips = _chips.filter(func(b: Dictionary) -> bool: return b.t < 0.8)
 	_falls = _falls.filter(func(f: Dictionary) -> bool: return f.t < 0.7)
 	queue_redraw()
 
@@ -81,6 +84,8 @@ func say(i: int, text: String, color := Color.WHITE) -> void:
 func fall(i: int, age: int) -> void:
 	if BT.motion():
 		_falls.append({"i": i, "a": age, "t": 0.0, "d": 1.0 if i % 2 == 0 else -1.0})
+		for n in 12:
+			_chips.append({"p": foot(i) - Vector2(0, 14), "v": Vector2(randf_range(-190, 190), randf_range(-340, -120)), "t": 0.0})
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
@@ -113,17 +118,16 @@ func _draw() -> void:
 	var ts := t.get_size() * k
 	draw_texture_rect(t, Rect2(Vector2((size.x - ts.x) * 0.5, size.y - ts.y), ts), false)
 	var h := game.health()
+	if BT.motion():
+		_birds(h)
 	for i in game.trees.size():
 		_tree(i)
-	# A tired forest looks dry, a healthy one has leaves in the air.
+	for b in _chips:
+		draw_set_transform(b.p, b.t * 9.0, Vector2.ONE)
+		draw_rect(Rect2(-6, -3, 12, 6), Color(0.86, 0.62, 0.34, 1.0 - b.t / 0.8))
+	draw_set_transform(Vector2.ZERO)
+	# A tired forest looks dry.
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.55, 0.36, 0.12, clampf(0.45 - h, 0.0, 0.45) * 0.75))
-	if h > 0.6 and BT.motion():
-		for l in _leaves:
-			var y := fmod(l[1] + _time * l[2], 1.0)
-			var p := Vector2((l[0] + 0.03 * sin(_time + l[3])) * size.x, y * size.y)
-			draw_set_transform(p, _time + l[3], Vector2(1.0, 0.5))
-			draw_circle(Vector2.ZERO, 6.0, Color(0.72, 0.86, 0.3, 0.75 * sin(y * PI)))
-		draw_set_transform(Vector2.ZERO)
 	for f in _float:
 		var a: float = 1.0 - smoothstep(0.6, 1.1, f.t)
 		var w := font.get_string_size(f.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 34).x
@@ -144,13 +148,34 @@ func _tree(i: int) -> void:
 		_picture(_stump, p, s * 0.56, 0.0, 1.0)
 	else:
 		draw_set_transform(Vector2.ZERO)
-		var sway := 0.014 * sin(_time * 1.3 + i * 1.7) if BT.motion() else 0.0
+		# The wind runs through the forest from the left.
+		var gust := 0.5 + 0.5 * sin(_time * 0.55 - p.x * 0.004)
+		var wind: float = s * WIDE[a] * (0.012 + 0.045 * gust) * sin(_time * 1.9 - p.x * 0.01 + i) if BT.motion() else 0.0
 		var z := 1.0 + 0.16 * sin(e * PI) if BT.motion() else 1.0
-		_picture(_art[a], p, s * WIDE[a] * z, sway, 1.0)
+		var w: float = s * WIDE[a] * z
+		BTLively.bend(self, _art[a], Rect2(p - Vector2(w * 0.5, w * 0.95), Vector2(w, w)), func(u: float) -> float: return wind * (1.0 - u) * (1.0 - u))
+		if a == LumberGame.GROWN and BT.motion():
+			var glint := fmod(_time * 0.6 + i * 0.37, 2.4)
+			if glint < 1.0:
+				_star(p - Vector2(w * (0.22 * sin(i * 2.1)), w * 0.62), 13.0 * sin(glint * PI), Color(1.0, 0.95, 0.6, sin(glint * PI)))
 	for f in _falls:
 		if f.i == i:
 			var q: float = f.t / 0.7
 			_picture(_art[f.a], p, s * WIDE[f.a], f.d * q * q * 1.5, 1.0 - smoothstep(0.65, 1.0, q))
+
+func _star(c: Vector2, r: float, color: Color) -> void:
+	draw_line(c - Vector2(r, 0), c + Vector2(r, 0), color, 3.0, true)
+	draw_line(c - Vector2(0, r), c + Vector2(0, r), color, 3.0, true)
+	draw_circle(c, r * 0.3, color)
+
+## Birds cross the sky, more of them over a healthy forest.
+func _birds(h: float) -> void:
+	for i in int(h * 6.0):
+		var u := fmod(_time * (0.03 + 0.006 * (i % 3)) + i * 0.083, 1.2) - 0.1
+		var p := Vector2(u * size.x, size.y * (0.2 + 0.035 * (i % 4)) + sin(_time * 1.1 + i) * 9.0)
+		var wing := 9.0 * sin(_time * 9.0 + i * 1.9)
+		var span := 13.0 + 3.0 * (i % 3)
+		draw_polyline(PackedVector2Array([p + Vector2(-span, -wing), p + Vector2(-span * 0.45, -wing * 0.4 - 3.0), p, p + Vector2(span * 0.45, -wing * 0.4 - 3.0), p + Vector2(span, -wing)]), Color(0.13, 0.18, 0.13, 0.75), 3.0, true)
 
 func _picture(t: Texture2D, p: Vector2, w: float, turn: float, alpha: float) -> void:
 	draw_set_transform(p, turn, Vector2.ONE)
