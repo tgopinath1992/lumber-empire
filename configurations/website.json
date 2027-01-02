@@ -3,8 +3,8 @@
   "slug": "lumber-empire",
   "name": "Lumber Empire",
   "tagline": "Run a forest that is still there tomorrow.",
-  "description": "Run a forest that is still there tomorrow. Overcutting slows you down for real. A healthy old forest is the strongest upgrade.",
-  "overview": "Lumber Empire is a planned game in the Progression Universe. Fell, mill and sell timber while replanting enough for the forest to keep growing. You climb step by step: hand saw, sawmill, workshop, furniture maker, mass-timber builder. What makes it different: overcutting slows you down for real. A healthy old forest is the strongest upgrade. The game has not been built yet, so there is nothing to play or download, and details may change.",
+  "description": "Fell trees, plant new ones and run a sawmill. Cut everything and it all slows down: a healthy old forest is the best thing you can own.",
+  "overview": "You start with a hand saw and nine trees. Tap a tall tree to fell it, tap the stump to plant again, and watch the sapling grow. Planks become crates, chairs, tables, log cabins and finally timber towers, each with a short note about wood. The forest keeps the score: trees grow faster when it is healthy, and every old giant you leave standing makes everything you sell worth more. Planters and foresters can take over the work, and they never touch an old tree. Once you are a timber builder, set land aside for hornbills, a stream, bees and elephants. This is an early, small version in English. It runs in the browser and has not been tested on many phones yet.",
   "category": "Progression Universe",
   "alsoIn": [
     "Simulation"
@@ -15,13 +15,34 @@
     "progression"
   ],
   "coverImage": "/games/lumber-empire/card.jpg",
-  "screenshots": [],
+  "screenshots": [
+    {
+      "src": "/games/lumber-empire/screen-desktop.jpg",
+      "alt": "A sunny glade with young and old trees beside a water mill, and the list of goods",
+      "kind": "desktop"
+    },
+    {
+      "src": "/games/lumber-empire/screen-desktop-2.jpg",
+      "alt": "A forest of old giants behind a timber tower, with land being protected",
+      "kind": "desktop"
+    },
+    {
+      "src": "/games/lumber-empire/screen-phone.jpg",
+      "alt": "A sunny glade with young and old trees beside a water mill, and the list of goods, on a phone",
+      "kind": "phone"
+    },
+    {
+      "src": "/games/lumber-empire/screen-phone-2.jpg",
+      "alt": "A forest of old giants behind a timber tower, with land being protected, on a phone",
+      "kind": "phone"
+    }
+  ],
   "trailerUrl": null,
-  "gameUrl": null,
+  "gameUrl": "https://lumber-empire-web.vercel.app",
   "googlePlayUrl": null,
   "appStoreUrl": null,
   "sourceUrl": "https://github.com/tgopinath1992/lumber-empire",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "updatedDate": "2027-01-02",
   "playerMode": [
     "single"
@@ -31,7 +52,7 @@
   "difficulty": "Easy",
   "difficultyLevels": [],
   "featured": false,
-  "status": "coming-soon",
+  "status": "beta",
   "forKids": true,
   "ageRange": "7+",
   "devices": [
@@ -41,15 +62,31 @@
     "Desktop"
   ],
   "features": [
-    "Fell, mill and sell timber",
-    "Replant to keep the forest growing",
-    "From a hand saw to tall timber buildings",
-    "A healthy old forest is the strongest upgrade"
+    "Real trade-offs: cutting everything makes you slower, not richer",
+    "Six things to make, from planks to timber towers",
+    "Grow from a hand saw to a timber builder in five steps",
+    "Planters and foresters who keep working while you are away",
+    "Four pieces of land to protect for good",
+    "Saves on your device, with no login"
   ],
   "howToPlay": [
-    "Fell, mill and sell timber while replanting enough for the forest to keep growing.",
-    "Hand saw, sawmill, workshop, furniture maker, mass-timber builder.",
-    "Overcutting slows you down for real. A healthy old forest is the strongest upgrade."
+    "Tap a tall tree to fell it, then tap the stump to plant again.",
+    "Keep a few trees until they grow old. They make all your wood worth more.",
+    "Spend coins on goods, better tools and helpers.",
+    "Build the next workshop when your forest is healthy enough."
   ],
-  "accent": "#5FA052"
+  "accent": "#5FA052",
+  "iconImage": "/games/lumber-empire/icon.jpg",
+  "supportUrl": "https://github.com/tgopinath1992/lumber-empire/issues/new/choose",
+  "privacyUrl": "/privacy",
+  "releaseDate": "2027-01-02",
+  "releaseNotes": [
+    "First playable version, small on purpose."
+  ],
+  "accessibility": [
+    "Keyboard play",
+    "Less movement",
+    "High contrast",
+    "Larger text"
+  ]
 }

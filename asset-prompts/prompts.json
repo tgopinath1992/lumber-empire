@@ -4,6 +4,21 @@
    "size": "1536x1024",
    "transparent": false,
    "prompt": "Create an image, landscape 3:2 (1536x1024). Key art for a game called Lumber Empire: a charming timber sawmill with a big turning water wheel and a shining circular blade in the centre, neat stacks of fresh logs and planks, rows of young green saplings in the foreground being grown for the future, and a majestic ancient forest with sunbeams behind. Main subject centred, with spare room at left and right. Premium stylised 3D mobile game art, chunky rounded shapes, rich painterly materials, warm key light from upper left, cool rim light, crisp silhouettes, saturated but natural colours. No people, no hands, no text, no letters, no logos, no watermark."
+  },
+  "lumber-sheet": {
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "Create an image, landscape 1536x1024, fully transparent background. A game sprite sheet: exactly 12 separate objects in a strict grid of 4 columns and 3 rows, each centred in its cell, same visual size, clear empty space between them, nothing touching. Row 1: a tiny green sapling in a small mound of soil; a young slim tree; a full grown leafy green tree; a huge ancient gnarled tree with moss and a hollow. Row 2: a cut tree stump; a pile of three logs; a neat stack of sawn planks; a wooden crate. Row 3: a carved wooden chair; a round wooden table; a cosy log cabin; a tall modern timber tower with plants on its balconies. Premium stylised 3D mobile game art, chunky rounded shapes, rich painterly materials, warm key light from upper left, cool rim light, crisp silhouettes, saturated but natural colours. No people, no text, no letters, no grid lines, no watermark."
+  },
+  "lumber-glade": {
+   "size": "1536x1024",
+   "transparent": false,
+   "prompt": "Create an image, landscape 1536x1024. A game background: a wide open forest clearing on a sunny morning, seen from slightly above; the lower two thirds are a broad, flat, empty glade of soft brown soil and short grass; at the far back a small wooden sawmill hut with a water wheel beside a stream, and a dense line of tall trees with sunbeams and misty hills. Calm, empty, uncluttered middle and foreground. Premium stylised 3D mobile game art, chunky rounded shapes, rich painterly materials, saturated but natural colours. No people, no text, no letters, no watermark."
+  },
+  "lumber-town": {
+   "size": "1536x1024",
+   "transparent": false,
+   "prompt": "Create an image, landscape 1536x1024. A game background: a wide open forest clearing on a sunny morning, seen from slightly above; the lower two thirds are a broad, flat, empty glade of soft brown soil and short grass; at the far back a tall modern timber building with plants on its balconies, a wooden footbridge over a clear stream, and a dense line of healthy tall trees with sunbeams and misty hills. Calm, empty, uncluttered middle and foreground. Premium stylised 3D mobile game art, chunky rounded shapes, rich painterly materials, saturated but natural colours. No people, no text, no letters, no watermark."
   }
  }
 }
