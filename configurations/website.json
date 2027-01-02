@@ -1,0 +1,55 @@
+{
+  "id": "p05",
+  "slug": "lumber-empire",
+  "name": "Lumber Empire",
+  "tagline": "Run a forest that is still there tomorrow.",
+  "description": "Run a forest that is still there tomorrow. Overcutting slows you down for real. A healthy old forest is the strongest upgrade.",
+  "overview": "Lumber Empire is a planned game in the Progression Universe. Fell, mill and sell timber while replanting enough for the forest to keep growing. You climb step by step: hand saw, sawmill, workshop, furniture maker, mass-timber builder. What makes it different: overcutting slows you down for real. A healthy old forest is the strongest upgrade. The game has not been built yet, so there is nothing to play or download, and details may change.",
+  "category": "Progression Universe",
+  "alsoIn": [
+    "Simulation"
+  ],
+  "tags": [
+    "tycoon",
+    "simulation",
+    "progression"
+  ],
+  "coverImage": "/games/lumber-empire/card.jpg",
+  "screenshots": [],
+  "trailerUrl": null,
+  "gameUrl": null,
+  "googlePlayUrl": null,
+  "appStoreUrl": null,
+  "sourceUrl": "https://github.com/tgopinath1992/lumber-empire",
+  "version": "0.0.0",
+  "updatedDate": "2027-01-02",
+  "playerMode": [
+    "single"
+  ],
+  "minPlayers": 1,
+  "maxPlayers": 1,
+  "difficulty": "Easy",
+  "difficultyLevels": [],
+  "featured": false,
+  "status": "coming-soon",
+  "forKids": true,
+  "ageRange": "7+",
+  "devices": [
+    "Web",
+    "Mobile web",
+    "Tablet",
+    "Desktop"
+  ],
+  "features": [
+    "Fell, mill and sell timber",
+    "Replant to keep the forest growing",
+    "From a hand saw to tall timber buildings",
+    "A healthy old forest is the strongest upgrade"
+  ],
+  "howToPlay": [
+    "Fell, mill and sell timber while replanting enough for the forest to keep growing.",
+    "Hand saw, sawmill, workshop, furniture maker, mass-timber builder.",
+    "Overcutting slows you down for real. A healthy old forest is the strongest upgrade."
+  ],
+  "accent": "#5FA052"
+}
